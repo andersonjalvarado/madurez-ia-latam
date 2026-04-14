@@ -1,0 +1,129 @@
+# Configuración del Modelo de Madurez IA LATAM
+# Basado en OE1 (pesos AHP) y OE3 (umbrales y algoritmos)
+
+version: "1.0"
+fecha_vigencia: "2026-04-01"
+
+# Pesos AHP por dimensión (OE1, Tabla de Ponderación)
+pesos_dimension:
+  IT: 0.25    # Infraestructura Tecnológica
+  TC: 0.30    # Talento y Capacidades
+  GR: 0.20    # Gobernanza y Regulación
+  IA: 0.25    # Innovación y Adopción
+
+# Pesos por subdimensión dentro de cada dimensión (OE1)
+pesos_subdimension:
+  IT:
+    IT.1: 0.25  # Capacidad de Cómputo
+    IT.2: 0.20  # Conectividad y Redes
+    IT.3: 0.20  # Centros de Datos
+    IT.4: 0.20  # Servicios Cloud
+    IT.5: 0.15  # Infraestructura de Datos
+  TC:
+    TC.1: 0.25  # Talento Especializado
+    TC.2: 0.25  # Formación y Capacitación
+    TC.3: 0.15  # Alfabetización Digital
+    TC.4: 0.15  # Retención de Talento
+    TC.5: 0.20  # Cultura de Innovación
+  GR:
+    GR.1: 0.25  # Marco Regulatorio IA
+    GR.2: 0.25  # Regulación Sector Financiero
+    GR.3: 0.20  # Protección de Datos
+    GR.4: 0.15  # Ética IA
+    GR.5: 0.15  # Gobernanza Institucional
+  IA:
+    IA.1: 0.20  # Índices de Innovación
+    IA.2: 0.25  # Ecosistema FinTech
+    IA.3: 0.20  # Inversión
+    IA.4: 0.15  # Investigación
+    IA.5: 0.20  # Adopción Digital
+
+# Umbrales de niveles de madurez (OE1/OE3)
+niveles_madurez:
+  - nivel: 1
+    nombre: "Exploratorio"
+    rango_min: 0
+    rango_max: 20
+    descripcion: "Conocimiento inicial, experimentación ad-hoc"
+  - nivel: 2
+    nombre: "Emergente"
+    rango_min: 21
+    rango_max: 40
+    descripcion: "Pilotos estructurados, capacidades básicas"
+  - nivel: 3
+    nombre: "Definido"
+    rango_min: 41
+    rango_max: 60
+    descripcion: "Procesos estandarizados, adopción sistemática"
+  - nivel: 4
+    nombre: "Gestionado"
+    rango_min: 61
+    rango_max: 80
+    descripcion: "Medición cuantitativa, optimización continua"
+  - nivel: 5
+    nombre: "Optimizado"
+    rango_min: 81
+    rango_max: 100
+    descripcion: "Innovación líder, transformación completa"
+
+# Diccionario de mapeo cualitativo (Algoritmo 1, OE3)
+mapeo_cualitativo:
+  base:
+    "inexistente": 0
+    "no existe": 0
+    "propuesto": 25
+    "contemplada": 25
+    "en desarrollo": 25
+    "en progreso": 50
+    "parcialmente implementado": 50
+    "vigente": 75
+    "implementado": 75
+    "operativo": 75
+    "maduro": 100
+    "avanzado": 100
+    "referente": 100
+  especial:
+    "fase 1": 25
+    "fase 2": 50
+    "fase 3": 75
+    "fase 4": 100
+
+# Tratamiento de datos faltantes (Algoritmo 3, OE3)
+datos_faltantes:
+  umbral_completitud: 0.70
+  factor_descuento_imputacion: 0.80
+  metodos: ["promedio_regional", "interpolacion_temporal", "proxy"]
+
+# Países evaluados (OE2)
+paises:
+  - id: "BR"
+    nombre: "Brasil"
+    codigo_iso: "BRA"
+    region: "Sudamerica"
+  - id: "MX"
+    nombre: "México"
+    codigo_iso: "MEX"
+    region: "Norteamerica"
+  - id: "CO"
+    nombre: "Colombia"
+    codigo_iso: "COL"
+    region: "Andina"
+
+# Dimensiones del modelo (OE1)
+dimensiones:
+  - id: "IT"
+    nombre: "Infraestructura Tecnológica"
+    num_subdimensiones: 5
+    num_indicadores: 15
+  - id: "TC"
+    nombre: "Talento y Capacidades"
+    num_subdimensiones: 5
+    num_indicadores: 15
+  - id: "GR"
+    nombre: "Gobernanza y Regulación"
+    num_subdimensiones: 5
+    num_indicadores: 15
+  - id: "IA"
+    nombre: "Innovación y Adopción"
+    num_subdimensiones: 5
+    num_indicadores: 15

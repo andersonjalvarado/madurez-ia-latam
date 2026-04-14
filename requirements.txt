@@ -1,0 +1,40 @@
+# Pipeline de Datos (Bronze/Silver/Gold Engines)
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.14.1
+openpyxl==3.1.5
+
+# API REST
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.18
+
+# Orquestación del Pipeline
+apache-airflow==2.10.4
+
+# RAG - Embeddings y Base Vectorial
+sentence-transformers==3.3.1
+chromadb==0.5.23
+langchain==0.3.14
+langchain-community==0.3.14
+langchain-chroma==0.2.2
+
+# RAG - Cliente para LLM Local (Ollama)
+langchain-ollama==0.3.0
+
+# Utilidades
+pyyaml==6.0.2
+python-dotenv==1.0.1
+jsonlines==4.0.0
+
+# Testing y Calidad
+pytest==8.3.4
+pytest-cov==6.0.0
+
+# Logging y Trazabilidad
+loguru==0.7.3
+
+# Exportación de Reportes
+jinja2==3.1.5
+weasyprint==63.1
