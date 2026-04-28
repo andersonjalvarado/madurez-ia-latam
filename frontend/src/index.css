@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom base styles ───────────────────────────────────── */
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-800 font-body;
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-brand-950;
+  }
+}
+
+/* ── Component utilities ──────────────────────────────────── */
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6
+           transition-shadow duration-200 hover:shadow-md;
+  }
+
+  .card-header {
+    @apply text-lg font-display text-brand-900 mb-4;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-medium;
+  }
+
+  .badge-level-1 {
+    @apply bg-red-100 text-red-800;
+  }
+  .badge-level-2 {
+    @apply bg-orange-100 text-orange-800;
+  }
+  .badge-level-3 {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  .badge-level-4 {
+    @apply bg-green-100 text-green-800;
+  }
+  .badge-level-5 {
+    @apply bg-blue-100 text-blue-800;
+  }
+
+  .nav-link {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150;
+  }
+  .nav-link-active {
+    @apply bg-brand-600 text-white;
+  }
+  .nav-link-inactive {
+    @apply text-gray-600 hover:bg-gray-100 hover:text-brand-700;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 text-white px-4 py-2 rounded-lg font-medium
+           hover:bg-brand-700 transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 border border-gray-200 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent
+           placeholder-gray-400;
+  }
+}
+
+/* ── Chart.js custom overrides ────────────────────────────── */
+
+.chartjs-tooltip {
+  @apply bg-brand-950 text-white text-xs rounded-lg shadow-lg px-3 py-2;
+}
+
+/* ── RAG Chat styles ──────────────────────────────────────── */
+
+.chat-bubble-user {
+  @apply bg-brand-100 text-brand-900 rounded-2xl rounded-br-sm px-4 py-2 max-w-md ml-auto;
+}
+
+.chat-bubble-ai {
+  @apply bg-gray-100 text-gray-800 rounded-2xl rounded-bl-sm px-4 py-2 max-w-lg;
+}
+
+/* ── Scroll styling ───────────────────────────────────────── */
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}

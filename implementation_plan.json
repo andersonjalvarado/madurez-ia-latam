@@ -1,0 +1,71 @@
+{
+  "project": "Modelo de Evaluación de Madurez IA - Sector Financiero Latinoamericano",
+  "author": "Anderson J. Alvarado",
+  "architecture": "Medallion (Bronze → Silver → Gold)",
+  "patterns": ["Repository", "Factory", "Strategy", "Observer", "SOLID"],
+  "layers": {
+    "shared": [
+      {"file": "src/__init__.py", "description": "Package root"},
+      {"file": "src/shared/__init__.py", "description": "Shared package exports"},
+      {"file": "src/shared/constants.py", "description": "Project-wide constants: dimensions, countries, maturity levels"},
+      {"file": "src/shared/exceptions.py", "description": "Custom exception hierarchy with descriptive messages"},
+      {"file": "src/shared/models.py", "description": "Data models (dataclasses) for all entities: Pais, Dimension, Indicador, etc."},
+      {"file": "src/shared/interfaces.py", "description": "Abstract base classes: IEngine, IRepository, INormalizationStrategy, IObserver"},
+      {"file": "src/shared/config.py", "description": "ConfigManager: loads YAML config with AHP weights, thresholds, qualitative mappings"},
+      {"file": "src/shared/logger.py", "description": "AuditLogger (Observer pattern): structured logging with levels + audit trail"},
+      {"file": "src/shared/repository.py", "description": "ExcelRepository (Repository pattern): reads Excel files by country/dimension"},
+      {"file": "src/shared/factory.py", "description": "ProcessorFactory (Factory pattern): creates pipeline processor instances"},
+      {"file": "config/model_config.yaml", "description": "YAML configuration: AHP weights, qualitative mappings, normalization types, benchmarks"}
+    ],
+    "bronze": [
+      {"file": "src/pipeline/__init__.py", "description": "Pipeline package"},
+      {"file": "src/pipeline/bronze/__init__.py", "description": "Bronze package"},
+      {"file": "src/pipeline/bronze/validator.py", "description": "Structural validator: checks 15 required fields, indicator format XX.Y.Z"},
+      {"file": "src/pipeline/bronze/typifier.py", "description": "Auto-typifier: classifies indicators as quantitative or qualitative"},
+      {"file": "src/pipeline/bronze/engine.py", "description": "BronzeEngine: orchestrates ingestion, validation, typification, metadata registration"}
+    ],
+    "silver": [
+      {"file": "src/pipeline/silver/__init__.py", "description": "Silver package"},
+      {"file": "src/pipeline/silver/qualitative.py", "description": "Algorithm 1: QualitativeEncoder - maps textual states to 0-100 scale (Strategy)"},
+      {"file": "src/pipeline/silver/quantitative.py", "description": "Algorithm 2: QuantitativeNormalizer - 6 normalization types (Strategy)"},
+      {"file": "src/pipeline/silver/missing_data.py", "description": "Algorithm 3: MissingDataHandler - imputation with 0.8 discount factor"},
+      {"file": "src/pipeline/silver/cross_validator.py", "description": "Cross-validation: range checks, temporal coherence, IQR outlier detection"},
+      {"file": "src/pipeline/silver/engine.py", "description": "SilverEngine: orchestrates S1-S4 processes sequentially"}
+    ],
+    "gold": [
+      {"file": "src/pipeline/gold/__init__.py", "description": "Gold package"},
+      {"file": "src/pipeline/gold/aggregator.py", "description": "Algorithm 4: WeightedAggregator - hierarchical AHP aggregation with uncertainty propagation"},
+      {"file": "src/pipeline/gold/classifier.py", "description": "MaturityClassifier: maps scores to 5 maturity levels with descriptors"},
+      {"file": "src/pipeline/gold/engine.py", "description": "GoldEngine: orchestrates G1-G3 aggregation levels + classification"}
+    ],
+    "api": [
+      {"file": "src/api/__init__.py", "description": "API package"},
+      {"file": "src/api/schemas.py", "description": "Pydantic schemas for all 7 endpoints"},
+      {"file": "src/api/routes.py", "description": "FastAPI route definitions: scores, compare, dimension, radar, heatmap, indicators, weights"},
+      {"file": "src/api/main.py", "description": "FastAPI application entry point with CORS, lifespan, docs"}
+    ],
+    "utilities": [
+      {"file": "src/utils/__init__.py", "description": "Utils package"},
+      {"file": "src/utils/helpers.py", "description": "Helper functions: hashing, date parsing, file I/O"},
+      {"file": "run_pipeline.py", "description": "CLI entry point to run full pipeline Bronze→Silver→Gold"}
+    ]
+  },
+  "tests": [
+    {"file": "tests/__init__.py", "covers": "test package"},
+    {"file": "tests/conftest.py", "covers": "shared fixtures, sample data, temp directories"},
+    {"file": "tests/test_config.py", "covers": "src/shared/config.py"},
+    {"file": "tests/test_models.py", "covers": "src/shared/models.py"},
+    {"file": "tests/test_repository.py", "covers": "src/shared/repository.py"},
+    {"file": "tests/test_bronze_validator.py", "covers": "src/pipeline/bronze/validator.py"},
+    {"file": "tests/test_bronze_engine.py", "covers": "src/pipeline/bronze/engine.py"},
+    {"file": "tests/test_silver_qualitative.py", "covers": "src/pipeline/silver/qualitative.py"},
+    {"file": "tests/test_silver_quantitative.py", "covers": "src/pipeline/silver/quantitative.py"},
+    {"file": "tests/test_silver_missing.py", "covers": "src/pipeline/silver/missing_data.py"},
+    {"file": "tests/test_gold_aggregator.py", "covers": "src/pipeline/gold/aggregator.py"},
+    {"file": "tests/test_gold_classifier.py", "covers": "src/pipeline/gold/classifier.py"},
+    {"file": "tests/test_gold_engine.py", "covers": "src/pipeline/gold/engine.py"},
+    {"file": "tests/test_api.py", "covers": "src/api/"},
+    {"file": "tests/test_pipeline_integration.py", "covers": "full pipeline Bronze→Silver→Gold"}
+  ],
+  "total_scripts": 40
+}

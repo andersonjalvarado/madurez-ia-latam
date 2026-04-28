@@ -1,129 +1,306 @@
-# Configuración del Modelo de Madurez IA LATAM
-# Basado en OE1 (pesos AHP) y OE3 (umbrales y algoritmos)
+# ==============================================================================
+# Modelo de Evaluación de Madurez IA — Sector Financiero Latinoamericano
+# Archivo de Configuración Central (OE1 + OE3)
+# ==============================================================================
 
-version: "1.0"
-fecha_vigencia: "2026-04-01"
+project:
+  name: "Modelo de Evaluación de Madurez IA"
+  version: "1.0.0"
+  author: "Anderson J. Alvarado"
+  university: "Pontificia Universidad Javeriana"
 
-# Pesos AHP por dimensión (OE1, Tabla de Ponderación)
-pesos_dimension:
-  IT: 0.25    # Infraestructura Tecnológica
-  TC: 0.30    # Talento y Capacidades
-  GR: 0.20    # Gobernanza y Regulación
-  IA: 0.25    # Innovación y Adopción
+# ---------------------------------------------------------------------------
+# Países evaluados
+# ---------------------------------------------------------------------------
+countries:
+  BR:
+    name: "Brasil"
+    iso_code: "BRA"
+    region: "Sudamerica"
+  MX:
+    name: "México"
+    iso_code: "MEX"
+    region: "Norteamerica"
+  CO:
+    name: "Colombia"
+    iso_code: "COL"
+    region: "Andina"
 
-# Pesos por subdimensión dentro de cada dimensión (OE1)
-pesos_subdimension:
+# ---------------------------------------------------------------------------
+# Dimensiones y pesos AHP (OE1 §5 — Ponderación Propuesta)
+# ---------------------------------------------------------------------------
+dimensions:
   IT:
-    IT.1: 0.25  # Capacidad de Cómputo
-    IT.2: 0.20  # Conectividad y Redes
-    IT.3: 0.20  # Centros de Datos
-    IT.4: 0.20  # Servicios Cloud
-    IT.5: 0.15  # Infraestructura de Datos
+    name: "Infraestructura Tecnológica"
+    weight: 0.25
+    subdimensions:
+      IT.1:
+        name: "Capacidad de Cómputo"
+        weight_local: 0.20
+        indicators: ["IT.1.1", "IT.1.2", "IT.1.3"]
+      IT.2:
+        name: "Conectividad y Redes"
+        weight_local: 0.20
+        indicators: ["IT.2.1", "IT.2.2", "IT.2.3"]
+      IT.3:
+        name: "Centros de Datos"
+        weight_local: 0.20
+        indicators: ["IT.3.1", "IT.3.2", "IT.3.3"]
+      IT.4:
+        name: "Servicios Cloud"
+        weight_local: 0.20
+        indicators: ["IT.4.1", "IT.4.2", "IT.4.3"]
+      IT.5:
+        name: "Infraestructura de Datos"
+        weight_local: 0.20
+        indicators: ["IT.5.1", "IT.5.2", "IT.5.3"]
+
   TC:
-    TC.1: 0.25  # Talento Especializado
-    TC.2: 0.25  # Formación y Capacitación
-    TC.3: 0.15  # Alfabetización Digital
-    TC.4: 0.15  # Retención de Talento
-    TC.5: 0.20  # Cultura de Innovación
+    name: "Talento y Capacidades"
+    weight: 0.30
+    subdimensions:
+      TC.1:
+        name: "Talento Especializado en IA"
+        weight_local: 0.25
+        indicators: ["TC.1.1", "TC.1.2", "TC.1.3"]
+      TC.2:
+        name: "Formación y Capacitación"
+        weight_local: 0.20
+        indicators: ["TC.2.1", "TC.2.2", "TC.2.3"]
+      TC.3:
+        name: "Alfabetización Digital"
+        weight_local: 0.20
+        indicators: ["TC.3.1", "TC.3.2", "TC.3.3"]
+      TC.4:
+        name: "Retención de Talento"
+        weight_local: 0.20
+        indicators: ["TC.4.1", "TC.4.2", "TC.4.3"]
+      TC.5:
+        name: "Cultura de Innovación"
+        weight_local: 0.15
+        indicators: ["TC.5.1", "TC.5.2", "TC.5.3"]
+
   GR:
-    GR.1: 0.25  # Marco Regulatorio IA
-    GR.2: 0.25  # Regulación Sector Financiero
-    GR.3: 0.20  # Protección de Datos
-    GR.4: 0.15  # Ética IA
-    GR.5: 0.15  # Gobernanza Institucional
+    name: "Gobernanza y Regulación"
+    weight: 0.20
+    subdimensions:
+      GR.1:
+        name: "Marco Regulatorio de IA"
+        weight_local: 0.25
+        indicators: ["GR.1.1", "GR.1.2", "GR.1.3"]
+      GR.2:
+        name: "Regulación del Sector Financiero"
+        weight_local: 0.25
+        indicators: ["GR.2.1", "GR.2.2", "GR.2.3"]
+      GR.3:
+        name: "Protección de Datos"
+        weight_local: 0.20
+        indicators: ["GR.3.1", "GR.3.2", "GR.3.3"]
+      GR.4:
+        name: "Ética y Responsabilidad"
+        weight_local: 0.15
+        indicators: ["GR.4.1", "GR.4.2", "GR.4.3"]
+      GR.5:
+        name: "Gobernanza Institucional"
+        weight_local: 0.15
+        indicators: ["GR.5.1", "GR.5.2", "GR.5.3"]
+
   IA:
-    IA.1: 0.20  # Índices de Innovación
-    IA.2: 0.25  # Ecosistema FinTech
-    IA.3: 0.20  # Inversión
-    IA.4: 0.15  # Investigación
-    IA.5: 0.20  # Adopción Digital
+    name: "Innovación y Adopción"
+    weight: 0.25
+    subdimensions:
+      IA.1:
+        name: "Casos de Uso Implementados"
+        weight_local: 0.25
+        indicators: ["IA.1.1", "IA.1.2", "IA.1.3"]
+      IA.2:
+        name: "Ecosistema de Innovación"
+        weight_local: 0.20
+        indicators: ["IA.2.1", "IA.2.2", "IA.2.3"]
+      IA.3:
+        name: "Inversión en IA"
+        weight_local: 0.20
+        indicators: ["IA.3.1", "IA.3.2", "IA.3.3"]
+      IA.4:
+        name: "Investigación y Desarrollo"
+        weight_local: 0.15
+        indicators: ["IA.4.1", "IA.4.2", "IA.4.3"]
+      IA.5:
+        name: "Adopción por Usuarios"
+        weight_local: 0.20
+        indicators: ["IA.5.1", "IA.5.2", "IA.5.3"]
 
-# Umbrales de niveles de madurez (OE1/OE3)
-niveles_madurez:
-  - nivel: 1
-    nombre: "Exploratorio"
-    rango_min: 0
-    rango_max: 20
-    descripcion: "Conocimiento inicial, experimentación ad-hoc"
-  - nivel: 2
-    nombre: "Emergente"
-    rango_min: 21
-    rango_max: 40
-    descripcion: "Pilotos estructurados, capacidades básicas"
-  - nivel: 3
-    nombre: "Definido"
-    rango_min: 41
-    rango_max: 60
-    descripcion: "Procesos estandarizados, adopción sistemática"
-  - nivel: 4
-    nombre: "Gestionado"
-    rango_min: 61
-    rango_max: 80
-    descripcion: "Medición cuantitativa, optimización continua"
-  - nivel: 5
-    nombre: "Optimizado"
-    rango_min: 81
-    rango_max: 100
-    descripcion: "Innovación líder, transformación completa"
+# ---------------------------------------------------------------------------
+# Niveles de madurez (OE1 §4 y OE3 §3.3)
+# ---------------------------------------------------------------------------
+maturity_levels:
+  1:
+    name: "Exploratorio"
+    range_min: 0
+    range_max: 20
+    description: "Conocimiento inicial, experimentación ad-hoc"
+  2:
+    name: "Emergente"
+    range_min: 21
+    range_max: 40
+    description: "Pilotos estructurados, capacidades básicas"
+  3:
+    name: "Definido"
+    range_min: 41
+    range_max: 60
+    description: "Procesos estandarizados, adopción sistemática"
+  4:
+    name: "Gestionado"
+    range_min: 61
+    range_max: 80
+    description: "Medición cuantitativa, optimización continua"
+  5:
+    name: "Optimizado"
+    range_min: 81
+    range_max: 100
+    description: "Innovación líder, transformación completa"
 
-# Diccionario de mapeo cualitativo (Algoritmo 1, OE3)
-mapeo_cualitativo:
+# ---------------------------------------------------------------------------
+# Mapeo de indicadores cualitativos (OE3 — Algoritmo 1)
+# ---------------------------------------------------------------------------
+qualitative_mapping:
   base:
     "inexistente": 0
     "no existe": 0
+    "sin evidencia": 0
     "propuesto": 25
     "contemplada": 25
     "en desarrollo": 25
+    "en discusion": 25
     "en progreso": 50
     "parcialmente implementado": 50
+    "parcial": 50
     "vigente": 75
     "implementado": 75
     "operativo": 75
+    "activo": 75
     "maduro": 100
     "avanzado": 100
     "referente": 100
-  especial:
+    "lider": 100
+  special:
     "fase 1": 25
     "fase 2": 50
     "fase 3": 75
     "fase 4": 100
 
-# Tratamiento de datos faltantes (Algoritmo 3, OE3)
-datos_faltantes:
-  umbral_completitud: 0.70
-  factor_descuento_imputacion: 0.80
-  metodos: ["promedio_regional", "interpolacion_temporal", "proxy"]
+# ---------------------------------------------------------------------------
+# Tipificación de normalización por indicador (OE3 — Algoritmo 2)
+# ---------------------------------------------------------------------------
+normalization_types:
+  # Infraestructura Tecnológica
+  IT.1.1: {type: "cantidad_absoluta", unit: "TFLOPS"}
+  IT.1.2: {type: "cantidad_absoluta", unit: "unidades"}
+  IT.1.3: {type: "moneda_usd", unit: "USD millones"}
+  IT.2.1: {type: "porcentaje_directo", unit: "%"}
+  IT.2.2: {type: "porcentaje_directo", unit: "%"}
+  IT.2.3: {type: "porcentaje_directo", unit: "%"}
+  IT.3.1: {type: "cantidad_absoluta", unit: "unidades"}
+  IT.3.2: {type: "cantidad_absoluta", unit: "MW"}
+  IT.3.3: {type: "moneda_usd", unit: "USD millones"}
+  IT.4.1: {type: "cualitativo", unit: "Estado"}
+  IT.4.2: {type: "porcentaje_directo", unit: "%"}
+  IT.4.3: {type: "cantidad_absoluta", unit: "zonas"}
+  IT.5.1: {type: "indice_0_100", unit: "índice"}
+  IT.5.2: {type: "cualitativo", unit: "Estado"}
+  IT.5.3: {type: "indice_0_100", unit: "índice"}
 
-# Países evaluados (OE2)
-paises:
-  - id: "BR"
-    nombre: "Brasil"
-    codigo_iso: "BRA"
-    region: "Sudamerica"
-  - id: "MX"
-    nombre: "México"
-    codigo_iso: "MEX"
-    region: "Norteamerica"
-  - id: "CO"
-    nombre: "Colombia"
-    codigo_iso: "COL"
-    region: "Andina"
+  # Talento y Capacidades
+  TC.1.1: {type: "indice_0_100", unit: "índice"}
+  TC.1.2: {type: "porcentaje_directo", unit: "%"}
+  TC.1.3: {type: "cantidad_absoluta", unit: "vacantes"}
+  TC.2.1: {type: "cantidad_absoluta", unit: "programas"}
+  TC.2.2: {type: "indice_0_100", unit: "índice"}
+  TC.2.3: {type: "indice_0_100", unit: "índice"}
+  TC.3.1: {type: "indice_0_100", unit: "índice"}
+  TC.3.2: {type: "indice_0_100", unit: "índice"}
+  TC.3.3: {type: "indice_0_100", unit: "índice"}
+  TC.4.1: {type: "indice_0_100", unit: "índice"}
+  TC.4.2: {type: "escala_invertida", unit: "escala 0-10", max_scale: 10}
+  TC.4.3: {type: "cantidad_absoluta", unit: "USD"}
+  TC.5.1: {type: "cantidad_absoluta", unit: "investigadores"}
+  TC.5.2: {type: "cantidad_absoluta", unit: "publicaciones"}
+  TC.5.3: {type: "cantidad_absoluta", unit: "centros"}
 
-# Dimensiones del modelo (OE1)
-dimensiones:
-  - id: "IT"
-    nombre: "Infraestructura Tecnológica"
-    num_subdimensiones: 5
-    num_indicadores: 15
-  - id: "TC"
-    nombre: "Talento y Capacidades"
-    num_subdimensiones: 5
-    num_indicadores: 15
-  - id: "GR"
-    nombre: "Gobernanza y Regulación"
-    num_subdimensiones: 5
-    num_indicadores: 15
-  - id: "IA"
-    nombre: "Innovación y Adopción"
-    num_subdimensiones: 5
-    num_indicadores: 15
+  # Gobernanza y Regulación
+  GR.1.1: {type: "cualitativo", unit: "Estado"}
+  GR.1.2: {type: "cualitativo", unit: "Estado"}
+  GR.1.3: {type: "cualitativo", unit: "Estado"}
+  GR.2.1: {type: "cualitativo", unit: "Estado"}
+  GR.2.2: {type: "cualitativo", unit: "Estado"}
+  GR.2.3: {type: "cualitativo", unit: "Estado"}
+  GR.3.1: {type: "cualitativo", unit: "Estado"}
+  GR.3.2: {type: "cualitativo", unit: "Estado"}
+  GR.3.3: {type: "cualitativo", unit: "Estado"}
+  GR.4.1: {type: "cualitativo", unit: "Estado"}
+  GR.4.2: {type: "cualitativo", unit: "Estado"}
+  GR.4.3: {type: "cualitativo", unit: "Estado"}
+  GR.5.1: {type: "cualitativo", unit: "Estado"}
+  GR.5.2: {type: "cualitativo", unit: "Estado"}
+  GR.5.3: {type: "indice_0_100", unit: "índice"}
+
+  # Innovación y Adopción
+  IA.1.1: {type: "indice_0_100", unit: "índice"}
+  IA.1.2: {type: "indice_0_100", unit: "índice"}
+  IA.1.3: {type: "ranking_inverso", unit: "ranking", total_countries: 133}
+  IA.2.1: {type: "cantidad_absoluta", unit: "startups"}
+  IA.2.2: {type: "cualitativo", unit: "Estado"}
+  IA.2.3: {type: "cualitativo", unit: "Estado"}
+  IA.3.1: {type: "moneda_usd", unit: "USD millones"}
+  IA.3.2: {type: "porcentaje_directo", unit: "%"}
+  IA.3.3: {type: "moneda_usd", unit: "USD millones"}
+  IA.4.1: {type: "cantidad_absoluta", unit: "publicaciones per cápita"}
+  IA.4.2: {type: "cantidad_absoluta", unit: "publicaciones"}
+  IA.4.3: {type: "cantidad_absoluta", unit: "patentes"}
+  IA.5.1: {type: "porcentaje_directo", unit: "%"}
+  IA.5.2: {type: "porcentaje_directo", unit: "%"}
+  IA.5.3: {type: "cantidad_absoluta", unit: "transacciones"}
+
+# ---------------------------------------------------------------------------
+# Tratamiento de datos faltantes (OE3 — Algoritmo 3)
+# ---------------------------------------------------------------------------
+missing_data:
+  completeness_threshold: 0.70
+  imputation_quality_factor: 0.80
+  default_method: "promedio_regional"
+
+# ---------------------------------------------------------------------------
+# Intervalos de confianza (OE3 — Algoritmo 4)
+# ---------------------------------------------------------------------------
+confidence:
+  z_score: 1.96  # 95% confidence interval
+
+# ---------------------------------------------------------------------------
+# Paths del proyecto
+# ---------------------------------------------------------------------------
+paths:
+  raw_excel: "data/raw/excel"
+  bronze: "data/bronze"
+  silver: "data/silver"
+  gold: "data/gold"
+  logs: "logs"
+  reports: "reports"
+
+# ---------------------------------------------------------------------------
+# Excel field mapping (nombres de campos en plantilla OE2)
+# ---------------------------------------------------------------------------
+excel_fields:
+  - "Código Indicador"
+  - "Nombre Indicador"
+  - "País"
+  - "Valor Numérico"
+  - "Unidad de Medida"
+  - "Fuente Primaria"
+  - "URL Exacta"
+  - "Año/Período Dato"
+  - "Fecha Recolección"
+  - "Tipo de Dato"
+  - "Completitud"
+  - "Observaciones"
+  - "Recolectado Por"
+  - "Verificado Por"
